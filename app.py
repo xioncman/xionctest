@@ -6,7 +6,7 @@ import hashlib
 
 st.set_page_config(page_title="Xionc page", page_icon="🦆")
 
-st.title("Hehehehehehe")
+st.title("Hehehehehehe ^‿^")
 
 st.link_button("Youtubik", "https://www.youtube.com/@Xionc0")
 st.link_button("Itch", "https://iskanv.itch.io/")
@@ -25,13 +25,11 @@ def save_comments(comments):
         json.dump(comments, f, ensure_ascii=False, indent=2)
 
 def get_user_hash():
-    session_id = st.session_state.get('session_id', '')
-    if not session_id:
+    if 'user_id' not in st.session_state:
         import secrets
-        session_id = secrets.token_hex(16)
-        st.session_state['session_id'] = session_id
+        st.session_state['user_id'] = secrets.token_hex(16)
     
-    return hashlib.md5(session_id.encode()).hexdigest()[:10]
+    return hashlib.md5(st.session_state['user_id'].encode()).hexdigest()[:10]
 
 def add_comment(name, text):
     comments = load_comments()
@@ -72,18 +70,16 @@ st.markdown("---")
 st.header("Tablica")
 
 with st.expander("Napisz", expanded=False):
-    with st.form("comment_form"):
-        name = st.text_input("Nazwa:", max_chars=100)
+    with st.form("comment_form", clear_on_submit=True):
+        name = st.text_input("Nick:", max_chars=100)
         text = st.text_area("Tekst:", max_chars=1000, height=100)
         submitted = st.form_submit_button("Wyślij", use_container_width=True)
         
         if submitted:
             if name.strip() and text.strip():
-                if add_comment(name.strip(), text.strip()):
-                    st.success("Eyyyy")
-                    st.rerun()
+                add_comment(name.strip(), text.strip())
             else:
-                st.error("Wypełnij wszystkie pola!")
+                st.error("Komuś się zapomniało pól wypełnić ^‿^")
 
 comments = load_comments()
 user_hash = get_user_hash()
@@ -93,7 +89,7 @@ if comments:
     
     for comment in comments_sorted:
         with st.container():
-            col1, col2 = st.columns([4, 1])
+            col1, col2 = st.columns([9, 1])
             
             with col1:
                 st.markdown(f"**{comment['name']}** • {format_timestamp(comment.get('timestamp', ''))}")
