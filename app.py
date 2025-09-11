@@ -71,7 +71,7 @@ st.header("Tablica")
 
 with st.expander("Napisz", expanded=False):
     with st.form("comment_form", clear_on_submit=True):
-        name = st.text_input("Nick:", max_chars=100)
+        name = st.text_input("Nick:", max_chars=50)
         text = st.text_area("Tekst:", max_chars=1000, height=100)
         submitted = st.form_submit_button("Wyślij", use_container_width=True)
         
